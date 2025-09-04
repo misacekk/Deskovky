@@ -1,15 +1,66 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner sc = new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        List<Deskovka> seznam = new ArrayList<>();
+        seznam.add(new Deskovka("Člověče", 200));
+        seznam.add(new Deskovka("Šachy", 400));
+
+        boolean end = false;
+        while (!end) {
+            System.out.println("Menu");
+            System.out.println("1 - Přidat deskovku");
+            System.out.println("2 - Výpis všech deskovek");
+            System.out.println("3 - Průměrná cena");
+            System.out.println("4 - Smazat deskovku");
+            System.out.println("5 - Seřadit deskovky dle ceny(nejmenší-největší)");
+            System.out.println("6 - Zastavit");
+
+
+            int volba = sc.nextInt();
+
+            switch (volba) {
+                case 1:
+                    sc.nextLine();
+                    System.out.println("Zadejte jméno deskovky");
+                    String nazev = sc.nextLine();
+                    System.out.println("Zadej cenu");
+                    int cena = sc.nextInt();
+                    sc.nextLine();
+                    seznam.add(new Deskovka(nazev, cena));
+                    break;
+                case 2:
+                    System.out.println("Seznam");
+                    for (Deskovka m : seznam) {
+                        System.out.println(m);
+                    }
+                    break;
+                case 3:
+                    System.out.println("Průměrná cena");
+                    System.out.println(Vypisy.vypocetPrumerneCeny(seznam));
+                    break;
+                case 4:
+                    System.out.println("Jakou hru chcete smazat? (0-x)");
+                    int smazani = sc.nextInt();
+                    System.out.println("Hra byla smazána.");
+                    seznam.remove(smazani);
+                    break;
+                case 5:
+                    System.out.println("Seřazené dle ceny");
+                    seznam.sort(Comparator.comparingDouble(m -> m.getCena()));
+                    for (Deskovka m : seznam) {
+                        System.out.println(m);
+                    }
+                    break;
+                case 6:
+                    end = true;
+            }
         }
+
     }
 }
